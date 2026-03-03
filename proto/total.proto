@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package total;
+
+option go_package = "pkg/proto";
+
+service TotalService{
+    rpc CalculateTotal (stream TotalRequest) returns (stream TotalResponse);
+}
+
+message TotalRequest{
+    int32 number = 1;
+}
+
+message TotalResponse{
+    int32 total = 1;
+}
